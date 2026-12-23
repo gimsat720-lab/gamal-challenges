@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="common.css?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,8 +26,8 @@ nav canvas{display:block;width:100%;flex:1;min-height:0;object-fit:cover}
 </head>
 <body>
 <main><h1>ألعاب الأبطال</h1>
-<nav><a href="race.html"><canvas></canvas>سباق الأبطال</a><a href="peek.html"><canvas></canvas>بخ! مين مستخبي؟</a><a href="penalty.html"><canvas></canvas>بلانتي الأبطال</a></nav><button id="install" hidden>ثبّتها على الموبايل</button></main>
-<script src="common.js"></script>
+<nav><a href="race.html?v=3"><canvas></canvas>سباق الأبطال</a><a href="peek.html?v=3"><canvas></canvas>بخ! مين مستخبي؟</a><a href="penalty.html?v=3"><canvas></canvas>بلانتي الأبطال</a></nav><button id="install" hidden>ثبّتها على الموبايل</button></main>
+<script src="common.js?v=3"></script>
 <script>
 const C=[...document.querySelectorAll('nav canvas')];
 document.querySelectorAll('nav a').forEach(a=>a.href+=HASH);

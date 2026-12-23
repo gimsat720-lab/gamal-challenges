@@ -261,7 +261,7 @@ kidBtns.forEach(b=>{const k=b.dataset.k,c=document.createElement('canvas'),n=doc
 {const q=document.createElement('canvas');q.width=q.height=160;const x=q.getContext('2d');ball(x,80,80,76,0);$('pick').style.setProperty('--ball',`url(${q.toDataURL()})`)}
 $('modes').onclick=e=>{const n=e.target.dataset.n;if(!n)return;audio();two=n=='2';for(const b of $('modes').children)b.classList.toggle('on',b.dataset.n==n)};
 function hold(b,fn){let t;b.addEventListener('pointerdown',()=>{b.classList.add('on');t=setTimeout(()=>{b.classList.remove('on');fn()},700)});for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>{clearTimeout(t);b.classList.remove('on')});b.addEventListener('keydown',e=>{if(e.key=='Enter')fn()})}
-hold($('home'),()=>mode=='menu'?location.href='index.html'+HASH:menu());hold($('mute'),()=>{muted=!muted;$('mute').classList.toggle('off',muted);if(muted&&window.speechSynthesis)speechSynthesis.cancel()});
+hold($('home'),()=>mode=='menu'?location.href='index.html?v=3'+HASH:menu());hold($('mute'),()=>{muted=!muted;$('mute').classList.toggle('off',muted);if(muted&&window.speechSynthesis)speechSynthesis.cancel()});
 $('again').onclick=()=>begin(me,other);$('change').onclick=menu;
 document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume();touches.clear()});
 addEventListener('resize',size);size();paint();

@@ -138,7 +138,7 @@ function car(c,k,x,y,z,s){const p=KID[k],t=s.t||0;c.save();c.translate(x,y);c.ro
 function podium(c,o,tie){const y=H*.74,hh=[60,150,100],q=[o[2],o[0],o[1]];[0,2,1].forEach(i=>{const x=W/2+(i-1)*212,h=hh[i],k=q[i],g=c.createLinearGradient(0,y-h,0,y);g.addColorStop(0,'#fff');g.addColorStop(1,'#d5dfe8');c.fillStyle=g;c.beginPath();c.roundRect(x-103,y-h,206,h+50,[18,18,8,8]);c.fill();c.fillStyle=KID[k].top;c.font='54px Lalezar,Arial';c.textAlign='center';c.fillText(KID[k].name,x,y+22-(h>80?12:0));player(c,k,x,y-h-Math.abs(Math.sin(T*7+i))*26,1.02,{t:T,arms:'cup',cup:i==1?1.15:.85,crown:1,mouth:'laugh',nod:Math.sin(T*7+i)*.08})});banner(c,'كلكم أبطال!',H*.22,.95+Math.sin(T*4)*.03,'#ffd23c')}
 /* ---------- تشغيل ---------- */
 function hold(b,fn){let t;b.addEventListener('pointerdown',()=>{b.classList.add('on');t=setTimeout(()=>{b.classList.remove('on');fn()},700)});for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>{clearTimeout(t);b.classList.remove('on')});b.addEventListener('keydown',e=>{if(e.key=='Enter')fn()})}
-const goHub=()=>{location.href='index.html'+HASH};
+const goHub=()=>{location.href='index.html?v=3'+HASH};
 const at=e=>({x:e.clientX/cv._s,y:e.clientY/cv._s});
 function full(){try{document.documentElement.requestFullscreen?.()?.catch?.(()=>{})}catch(e){}}
 function boot(step,draw,scenery){
