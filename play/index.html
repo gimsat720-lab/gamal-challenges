@@ -8,26 +8,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1d7fc4">
 <style>
-html,body{height:auto;min-height:100%;overflow:auto;touch-action:manipulation;color:#fff;background:#1d7fc4}
-main{display:flex;flex-direction:column;align-items:center;gap:18px;padding:26px 14px 32px;max-width:1060px;margin:auto}
-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;width:100%}
-nav a{display:block;border-radius:30px;overflow:hidden;color:#14431f;background:#ffd23c;text-decoration:none;text-align:center;font-size:38px;line-height:1.6;box-shadow:0 7px 0 #0d4f80}
+html,body{height:auto;overflow:visible;overscroll-behavior:auto;touch-action:manipulation;color:#fff;background:#1d7fc4}
+main{display:flex;flex-direction:column;align-items:center;gap:12px;height:100vh;height:100dvh;min-height:470px;padding:16px 14px 20px;max-width:1060px;margin:auto}
+h1{font-size:min(12vw,8vh,60px)}
+nav{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:16px;width:100%}
+#install{padding:.1em 1em;border-radius:99px;background:#fff;color:#14431f;font-size:24px;line-height:1.7}
+@media(orientation:landscape){main{min-height:300px}nav{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-content:center}}
+nav a{display:flex;flex-direction:column;min-height:0;border-radius:30px;overflow:hidden;color:#14431f;background:#ffd23c;text-decoration:none;text-align:center;font-size:min(34px,5vh);line-height:1.5;box-shadow:0 7px 0 #0d4f80}
 nav a:active{transform:scale(.97)}nav a:focus-visible{outline:5px solid #fff}
-nav canvas{display:block;width:100%}
+nav canvas{display:block;width:100%;flex:1;min-height:0;object-fit:cover}
 </style>
 </head>
 <body>
 <main><h1>ألعاب الأبطال</h1>
-<nav><a href="race.html"><canvas></canvas>سباق الأبطال</a><a href="peek.html"><canvas></canvas>بخ! مين مستخبي؟</a><a href="../penalty/team/"><canvas></canvas>بلانتي الأبطال</a></nav></main>
+<nav><a href="race.html"><canvas></canvas>سباق الأبطال</a><a href="peek.html"><canvas></canvas>بخ! مين مستخبي؟</a><a href="penalty.html"><canvas></canvas>بلانتي الأبطال</a></nav><button id="install" hidden>ثبّتها على الموبايل</button></main>
 <script src="common.js"></script>
 <script>
 const C=[...document.querySelectorAll('nav canvas')];
-document.querySelectorAll('nav a').forEach(a=>a.href+=location.hash);
+document.querySelectorAll('nav a').forEach(a=>a.href+=HASH);
 function paint(){C.forEach((c,i)=>{c.width=720;c.height=400;const x=c.getContext('2d');x.fillStyle=['#8fd8ea','#f6b8c9','#3bb35d'][i];x.fillRect(0,0,720,400);
   if(i==0){x.fillStyle='#4a5560';x.fillRect(0,318,720,82);for(let a=20;a<720;a+=130)x.fillRect(a,356,70,8);x.fillStyle='#fff';for(let a=20;a<720;a+=130)x.fillRect(a,354,70,9);car(x,'zizo',520,340,1.12,{mouth:'laugh',turbo:1});car(x,'ozo',190,378,1.12,{mouth:'laugh'})}
   if(i==1){x.fillStyle='#d98aa4';x.fillRect(0,330,720,70);[['rio',130],['zizo',360],['ozo',590]].forEach(([k,a])=>player(x,k,a,400,1.22,{arms:'up',mouth:'laugh',t:a}));x.fillStyle='#8a4bb0';x.beginPath();x.roundRect(-20,290,760,140,34);x.fill();x.fillStyle='#a566cb';for(const a of[16,252,488]){x.beginPath();x.roundRect(a,262,216,96,30);x.fill()}}
   if(i==2){x.fillStyle='#2f9e4f';x.fillRect(0,250,720,150);player(x,'rio',500,370,1.18,{gloves:1,arms:'ready',mouth:'laugh'});player(x,'zizo',210,380,1.2,{arms:'wave',mouth:'laugh'});ball(x,355,345,40,.4)}})}
+// على الآيفون الأيقونة بتحفظ اللينك الحالي بمفتاحه، فمش محتاجة manifest
+if(/iPhone|iPad/.test(navigator.userAgent))document.querySelector('link[rel=manifest]').remove();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install').hidden=false});$('install').onclick=async()=>{$('install').hidden=true;if(ask){ask.prompt();ask=null}};addEventListener('appinstalled',()=>$('install').hidden=true);
 paint();document.fonts?.ready.then(()=>{for(const k in cache)delete cache[k];paint()});
 </script>
 </body>
