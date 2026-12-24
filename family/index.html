@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ألعاب العيلة</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#6a35a8">
+<style>
+html,body{height:auto;overflow:visible;overscroll-behavior:auto;touch-action:manipulation;color:#fff;background:#6a35a8}
+main{display:flex;flex-direction:column;align-items:center;gap:12px;height:100vh;height:100dvh;min-height:470px;padding:16px 14px 20px;max-width:1060px;margin:auto}
+h1{font-size:min(12vw,8vh,60px)}
+nav{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px;width:100%}
+#install{padding:.1em 1em;border-radius:99px;background:#fff;color:#14431f;font-size:24px;line-height:1.7}
+@media(orientation:landscape){main{min-height:300px}nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+nav a{display:flex;flex-direction:column;min-height:0;border-radius:30px;overflow:hidden;color:#14431f;background:#ffd23c;text-decoration:none;text-align:center;font-size:min(5.3vw,5vh,34px);line-height:1.7;box-shadow:0 7px 0 #3f1c6b}
+@media(orientation:portrait){nav a:first-child{grid-column:1/-1}}nav a:active{transform:scale(.97)}nav a:focus-visible{outline:5px solid #fff}
+nav canvas{display:block;width:100%;flex:1;min-height:0;object-fit:cover}
+</style>
+</head>
+<body>
+<main><h1>ألعاب العيلة</h1>
+<nav><a href="chase.html?v=1"><canvas></canvas>امسك جوجو!</a><a href="chairs.html?v=1"><canvas></canvas>الكراسي الموسيقية</a><a href="cards.html?v=1"><canvas></canvas>كروت العيلة</a></nav><button id="install" hidden>ثبّتها على الموبايل</button></main>
+<script src="common.js?v=1"></script>
+<script>
+const C=[...document.querySelectorAll('nav canvas')];
+document.querySelectorAll('nav a').forEach(a=>a.href+=HASH);
+function paint(){C.forEach((c,i)=>{const w=c.width=Math.max(300,c.clientWidth*2),h=c.height=Math.max(200,c.clientHeight*2),x=c.getContext('2d'),W0=i?500:1000,s=Math.min(w/W0,h/(i?640:560));x.fillStyle=['#ffe3c9','#5b2f8c','#127c86'][i];x.fillRect(0,0,w,h);x.translate(w/2,h);x.scale(s,s);
+  if(i==0){x.fillStyle='#c98a5a';x.fillRect(-9000,-110,18000,110);[['hamada',-330,1.35],['foaa',-110,1.25]].forEach(([k,a,z])=>player(x,k,a,-60,z,{t:.08,run:1,arms:'run',mouth:'laugh',tilt:.08}));player(x,'jojo',250,-60,1.15,{t:.2,run:1,arms:'up',mouth:'laugh',tilt:.08});phone(x,350,-275,1.2,.2);for(const a of[70,140])candy(x,a+290,-90,24,a>99?'#35b7a6':'#ff5c7a',.3)}
+  if(i==1){oval(x,0,-60,300,120,'#b32c5e');for(const e of[-1,1]){RR(x,e*110-70,-330,140,110,22,e<0?'#ff5c7a':'#35b7a6');RR(x,e*110-80,-150,160,40,18,e<0?'#ff5c7a':'#35b7a6')}player(x,'mizo',-115,-95,1.3,{arms:'up',mouth:'laugh',t:0});player(x,'jojo',115,-110,1.2,{arms:'up',mouth:'laugh',t:1})}
+  if(i==2)[['foaa',-112,-440,0],['hamada',112,-440,1],['jojo',-112,-200,1],['mizo',112,-200,0]].forEach(([k,a,b,g])=>{RR(x,a-104,b-104,208,208,28,'#fff');RR(x,a-94,b-94,188,188,22,g?'#ffd23c':KID[k].top);x.save();x.translate(a,b+4);x.scale(.8,.8);photo(x,k,{mouth:'laugh'});x.restore()})})}
+// على الآيفون الأيقونة بتحفظ اللينك الحالي بمفتاحه، فمش محتاجة manifest
+if(/iPhone|iPad/.test(navigator.userAgent))document.querySelector('link[rel=manifest]').remove();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let ask;addEventListener('resize',paint);addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install').hidden=false});$('install').onclick=async()=>{$('install').hidden=true;if(ask){ask.prompt();ask=null}};addEventListener('appinstalled',()=>$('install').hidden=true);
+paint();document.fonts?.ready.then(()=>{for(const k in cache)delete cache[k];paint()});
+</script>
+</body>
+</html>
