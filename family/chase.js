@@ -1,6 +1,6 @@
 /* امسك جوجو!: جوجو خد الموبايل وبيجري. دوس عشان تنط، والبونبون بيقرّبك منه */
 const CH={speed:[400,460,520],catchSec:[30,35,40],bump:.1,candy:.022,jump:1130,grav:2850,rooms:['الصالة','المطبخ','الجنينة']};
-const RUN=['hamada','foaa','mizo'],SW=['#ff5c7a','#35b7a6','#ff9a3c','#7d6bff'],ROOMW=1440;
+const RUN=['hamada','foaa','loli','mizo'],SW=['#ff5c7a','#35b7a6','#ff9a3c','#7d6bff'],ROOMW=1440;
 let lt=0,who='hamada',lvl=0,gap=1,y=0,vy=0,jumps=0,hurt=0,obs=[],sweets=[],got=0,st='intro',stT=0,dist=0,nextO=0,nextC=0,clock=0,jy=0,jvy=0,GY,PX,wall,rec=false,best={},endT=0,Z=1.12,jz=.86;
 try{best=JSON.parse(localStorage.getItem('chaseBest'))||{}}catch(e){}
 const JX=()=>lerp(PX+118,Math.min(W-105,PX+560),clamp(gap,0,1));
@@ -52,14 +52,14 @@ function step(dt){if(mode=='menu')return;
   obs=obs.filter(o=>o.x>-120&&!(o.fly>.8));sweets=sweets.filter(s=>!s.got&&s.x>-60);
   if(gap<=0){st='caught';stT=0;obs=[];sweets=[];sfx.fan();sfx.crowd();spark(PX+80,GY-200,46,CONF,{v:520,up:200})}}
 function finish(){mode='end';endT=0;const t=Math.round(clock*10)/10;if(!best[who]||t<best[who]){rec=!!best[who];best[who]=t;try{localStorage.setItem('chaseBest',JSON.stringify(best))}catch(e){}}sfx.fan();lastSay=-9;say('end')}
-const MX=i=>W/2+(1-i)*Math.min(232,W*.32);
+const MX=i=>W/2+(1.5-i)*Math.min(200,W*.245);
 function floor(c,l){const[a,b]=FLOOR[l];c.fillStyle=a;c.fillRect(0,GY-22,W,H);c.fillStyle='#fff8ee';if(l<2)c.fillRect(0,GY-34,W,14);c.fillStyle=b;const s=150,o=dist%s;for(let r=0,q=GY-20;q<H;r++,q+=70+r*8)for(let x=-s-o+(r%2)*75;x<W+s;x+=s)if(l==2)lock(c,x,q+40,x+6,q+26,x+12,q+8,7,b);else if(l==1){if(r%2)c.fillRect(x,q,75,70+r*8);else c.fillRect(x,q,75,70+r*8)}else{c.fillRect(x,q,4,70+r*8);if(x<0)c.fillRect(0,q,W,4)}}
 function jojo(c,x,yy,z,s){player(c,'jojo',x,yy,z,s);const a=s.run?Math.sin(T*20)*22:0;phone(c,x+(s.ph?.x||64)*z,yy+((s.ph?.y||-84)-a)*z,z*.95,.25)}
 function draw(c){const l=mode=='menu'?0:Math.min(lvl,2),o=(dist*.55)%ROOMW;for(let x=-o;x<W;x+=ROOMW)c.drawImage(wall[l],x,0);if(GY>wall[l].height)scenery();floor(c,l);
   if(mode=='menu'){dist+=1.5;const x=W/2+Math.sin(T*.7)*W*.16;c.fillStyle='#3a1f5c66';c.fillRect(0,0,W,H);jojo(c,x,H*.46,.95,{t:T,run:1,arms:'run',mouth:'laugh',tilt:.06});
-    RUN.forEach((k,i)=>{const x=MX(i),yy=H*.82;oval(c,x,yy,92,26,KID[k].top);oval(c,x,yy-4,80,20,'#ffffff66');player(c,k,x,yy-Math.abs(Math.sin(T*4+i))*14,1.02,{t:T,arms:i==1?'up':'wave',mouth:'laugh'});label(c,KID[k].name,x,yy+76,56,'#ffd23c');if(best[k])label(c,AR(best[k])+' ث',x,yy+122,34)});return}
-  if(mode=='end'){const x=W/2,yy=H*.68;player(c,who,x-10,yy,1.5,{t:T,arms:'hug',mouth:'laugh',nod:Math.sin(T*4)*.05});player(c,'jojo',x+138,yy+34-Math.abs(Math.sin(T*6))*16,.92,{t:T,arms:'up',mouth:'laugh'});const r=RUN.filter(k=>k!=who);r.forEach((k,i)=>player(c,k,x+(i?1.06:-1)*Math.min(245,W*.35),yy+(i?170:110),.9,{t:T+i,arms:'up',mouth:'laugh'}));
-    banner(c,rec?'رقم جديد!':'مسكناه!',H*.17,.95+Math.sin(T*4)*.03,'#ffd23c');label(c,`${KID[who].name} ${who=='foaa'?'مسكت':'مسك'} جوجو في ${AR(best[who]&&clock<=best[who]+.06?best[who]:Math.round(clock*10)/10)} ثانية`,W/2,H*.17+82,46);
+    RUN.forEach((k,i)=>{const x=MX(i),yy=H*.82;oval(c,x,yy,80,24,KID[k].top);oval(c,x,yy-4,70,18,'#ffffff66');player(c,k,x,yy-Math.abs(Math.sin(T*4+i))*14,.86,{t:T,arms:i%2?'up':'wave',mouth:'laugh'});label(c,KID[k].name,x,yy+76,56,'#ffd23c');if(best[k])label(c,AR(best[k])+' ث',x,yy+122,34)});return}
+  if(mode=='end'){const x=W/2,yy=H*.62;player(c,who,x-10,yy,1.5,{t:T,arms:'hug',mouth:'laugh',nod:Math.sin(T*4)*.05});player(c,'jojo',x+138,yy+34-Math.abs(Math.sin(T*6))*16,.92,{t:T,arms:'up',mouth:'laugh'});const r=RUN.filter(k=>k!=who);r.forEach((k,i)=>player(c,k,x+(i-1)*Math.min(235,W*.33),yy+(i==1?225:185),.82,{t:T+i,arms:'up',mouth:'laugh'}));
+    banner(c,rec?'رقم جديد!':'مسكناه!',H*.17,.95+Math.sin(T*4)*.03,'#ffd23c');label(c,`${KID[who].name} ${who=='foaa'||who=='loli'?'مسكت':'مسك'} جوجو في ${AR(best[who]&&clock<=best[who]+.06?best[who]:Math.round(clock*10)/10)} ثانية`,W/2,H*.17+82,46);
     label(c,RUN.map(k=>KID[k].name+' '+(best[k]?AR(best[k]):'؟')).join('  •  '),W/2,H*.17+140,36,'#fff');return}
   const caught=st=='caught',run=!caught,q=caught?clamp(stT/.4,0,1):0,jx=JX();
   for(const s of sweets)candy(c,s.x,GY-s.y+Math.sin(T*5+s.x/60)*6,24,s.c,Math.sin(T*3+s.x/80)*.4);
