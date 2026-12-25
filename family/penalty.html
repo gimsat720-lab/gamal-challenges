@@ -18,10 +18,10 @@ button:focus-visible{outline:4px solid #fff;outline-offset:4px}
 #pick{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4vh 10px 4vh;color:#fff;text-align:center}
 h1{margin:0;font-weight:400;font-size:min(15vw,12vh,84px);line-height:1;text-shadow:0 4px 0 #14532d,0 8px 16px #0005}
 #ask{margin:0;padding:.05em .8em;border-radius:99px;background:#ffd23c;color:#14431f;font-size:min(9vw,7vh,46px);line-height:1.5}
-.kids{display:flex;justify-content:center;gap:0;width:100%}
-.kids button{position:relative;width:min(19.2vw,34vh,230px)}
+.kids{display:flex;justify-content:center;gap:min(1vw,26px);width:100%}
+.kids button{position:relative;width:min(23.5vw,34vh,250px)}
 .kids canvas{display:block;width:100%}
-.kids b{display:block;font-weight:400;font-size:min(7vw,7vh,44px);line-height:1.25;border-radius:18px;color:#fff}
+.kids b{display:block;font-weight:400;font-size:min(8vw,7vh,46px);line-height:1.25;border-radius:18px;color:#fff}
 .kids button:active{transform:scale(.95)}
 .kids .on canvas{opacity:.38}
 .kids .on::after{content:"";position:absolute;left:50%;top:34%;width:46%;aspect-ratio:1;margin-left:-23%;background:var(--ball) center/contain no-repeat}
@@ -43,13 +43,13 @@ h1{margin:0;font-weight:400;font-size:min(15vw,12vh,84px);line-height:1;text-sha
 <div id="pick">
   <h1>بلانتي العيلة</h1>
   <p id="ask" aria-live="polite">مين هيشوط؟</p>
-  <div class="kids"><button data-k="hamada"></button><button data-k="jojo"></button><button data-k="foaa"></button><button data-k="mizo"></button><button data-k="loli"></button></div>
+  <div class="kids"><button data-k="jojo"></button><button data-k="foaa"></button><button data-k="mizo"></button><button data-k="loli"></button></div>
   <div class="mode" id="modes"><button data-n="1" class="on">لوحدي</button><button data-n="2">اتنين سوا</button></div>
 </div>
 <button class="hold" id="home" aria-label="الرجوع للاختيار، دوس مطوّل"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10"/></svg></button>
 <button class="hold" id="mute" aria-label="الصوت، دوس مطوّل" hidden><svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
 <div id="end" hidden><button id="again"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg>تاني</button><button id="change">غيّر اللاعبين</button></div>
-<script src="common.js?v=3"></script>
-<script src="penalty.js?v=3"></script>
+<script src="common.js?v=4"></script>
+<script src="penalty.js?v=4"></script>
 </body>
 </html>
