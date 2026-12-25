@@ -1,5 +1,5 @@
 /* كروت العيلة: لاقي كل وش وأخوه. 4 مستويات، لواحد أو اتنين بالدور */
-const LV=[[2,4],[3,4],[4,4],[4,5]],PC=['#e2344d','#1f7fd0'],PN=['الأحمر','الأزرق'];
+const LV=[[2,5],[3,4],[4,4],[4,6]],PC=['#e2344d','#1f7fd0'],PN=['الأحمر','الأزرق'];
 let cards=[],open=[],lvl=0,two=0,turn=0,score=[0,0],moves=0,st='show',stT=0,bg,cell,left,bigT=0,endT=0,clock=0;
 const FACE=[...NAMES.map(k=>({id:k,k})),...NAMES.map(k=>({id:k+'*',k,crown:1})),{id:'duck'},{id:'candy'}];
 function lay(){const[a,b]=LV[lvl],wide=W>H,cols=wide?b:a,rows=wide?a:b,top=two?196:160,aw=W-36,ah=H-top-40;cell=Math.min(aw/cols,ah/rows,wide?400:330);cards.forEach((o,i)=>{o.x=W/2+(i%cols-(cols-1)/2)*cell;o.y=top+ah/2+(Math.floor(i/cols)-(rows-1)/2)*cell})}
@@ -19,9 +19,9 @@ function face(c,o,s){const h=s/2;if(o.k){const K=KID[o.k];RR(c,-h,-h,s,s,s*.13,'
   else{RR(c,-h,-h,s,s,s*.13,'#fff');RR(c,-h+s*.045,-h+s*.045,s*.91,s*.91,s*.1,o.id=='duck'?'#8fd8ea':'#e6d8f7');if(o.id=='duck'){c.save();c.scale(s/200,s/200);c.translate(-4,68);duck(c);c.restore()}else candy(c,0,0,s*.21,'#ff5c7a',-.4)}}
 function back(c,s){const h=s/2;RR(c,-h,-h,s,s,s*.13,'#fff');RR(c,-h+s*.045,-h+s*.045,s*.91,s*.91,s*.1,'#f0567a');c.globalAlpha=.25;for(const[x,y]of[[-1,-1],[1,-1],[-1,1],[1,1]])disc(c,x*s*.3,y*s*.3,s*.07,'#fff');c.globalAlpha=1;disc(c,0,0,s*.27,'#ffffff30');label(c,'؟',0,s*.15,s*.46,'#ffd23c','#8a1f4a')}
 function draw(c){c.drawImage(bg,0,0);
-  if(mode=='menu'){const s=Math.min(250,W*.33,H*.2);[0,1,2,3].forEach(i=>{const f=clamp(Math.sin(T*1.3+i*1.5)*3,-1,1);c.save();c.translate(W/2+(i%2?.55:-.55)*s*1.05,H*.45+(i<2?-.55:.55)*s*1.05);c.scale(Math.max(.03,Math.abs(f)),1);f>0?face(c,FACE[[3,0,1,2][i]],s):back(c,s);c.restore()});return}
+  if(mode=='menu'){const s=Math.min(250,W*.33,H*.2);[0,1,2,3].forEach(i=>{const f=clamp(Math.sin(T*1.3+i*1.5)*3,-1,1);c.save();c.translate(W/2+(i%2?.55:-.55)*s*1.05,H*.45+(i<2?-.55:.55)*s*1.05);c.scale(Math.max(.03,Math.abs(f)),1);f>0?face(c,FACE[[3,4,1,2][i]],s):back(c,s);c.restore()});return}
   if(mode=='end'){const d=score[0]-score[1];if(two)banner(c,d?PN[d>0?0:1]+' كسب!':'تعادل!',H*.2,.95+Math.sin(T*4)*.03,'#ffd23c');else banner(c,'جامد جدًا!',H*.2,.95+Math.sin(T*4)*.03,'#ffd23c');label(c,two?`الأحمر ${AR(score[0])}  •  الأزرق ${AR(score[1])}`:`${AR(moves)} محاولة في ${AR(Math.round(clock))} ثانية`,W/2,H*.2+90,48);
-    NAMES.forEach((k,i)=>player(c,k,W/2+(1.5-i)*Math.min(172,W*.24),H*.74-Math.abs(Math.sin(T*6+i))*36,.98,{t:T,arms:'up',mouth:'laugh',crown:1}));return}
+    NAMES.forEach((k,i)=>player(c,k,W/2+(2-i)*Math.min(150,W*.195),H*.74-Math.abs(Math.sin(T*6+i))*36,.8,{t:T,arms:'up',mouth:'laugh',crown:1}));return}
   const s=cell*.92;for(const o of cards){c.save();c.translate(o.x,o.y);const z=1+Math.sin(o.pop*Math.PI)*.16;c.rotate(o.ok&&o.pop?Math.sin(T*22)*.06*o.pop:0);c.scale(Math.max(.02,Math.abs(o.f*2-1))*z,z);if(o.ok&&!o.pop)c.globalAlpha=.55;RR(c,-s/2,-s/2+7,s,s,s*.13,'#0003');o.f>.5?face(c,o,s):back(c,s);c.restore()}
   if(two){[0,1].forEach(i=>{const x=W/2+(i?-1:1)*118,on=turn==i&&st!='won';RR(c,x-108,100,216,72,36,on?'#ffd23c':'#ffffff55');RR(c,x-101,107,202,58,29,PC[i]);c.fillStyle='#fff';c.font='40px Lalezar,Arial';c.textAlign='center';c.fillText(`${PN[i]} ${AR(score[i])}`,x,150)});label(c,st=='show'?'احفظ الأماكن!':'الدور على '+PN[turn],W/2,68,48)}
   else label(c,st=='show'?'احفظ الأماكن!':'المستوى '+AR(lvl+1),W/2,72,56);
